@@ -5,3 +5,4 @@
 * the start page with agent launch directory should have "recently used" drop down menu
 * the stage page should print only agents that are configured
 * there should be config editor
+* alternative in the config for guides to make agent to use botdepot subcommands for submitting artifacts, instead of MCP
