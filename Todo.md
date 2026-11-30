@@ -11,3 +11,4 @@
 * [ ] add to instructions that it can re-upload artifact to change it
 * [ ] add to instructions it needs to name the artifacts uniquely
 * [ ] make the figure title nicer looking
+* [ ] make cost visible
