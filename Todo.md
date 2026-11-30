@@ -4,3 +4,4 @@
 * agent specific default model and mode should be remembered
 * the start page with agent launch directory should have "recently used" drop down menu
 * the stage page should print only agents that are configured
+* there should be config editor
