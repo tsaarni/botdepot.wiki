@@ -6,3 +6,5 @@
 * the stage page should print only agents that are configured
 * there should be config editor
 * alternative in the config for guides to make agent to use botdepot subcommands for submitting artifacts, instead of MCP
+* the page scrollbar on right is covered and unreachable under compose window
+* the session timeline rail moves horizontally when changing width of the browser, it should stick close to right border
