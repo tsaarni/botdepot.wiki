@@ -8,3 +8,6 @@
 * alternative in the config for guides to make agent to use botdepot subcommands for submitting artifacts, instead of MCP
 * the page scrollbar on right is covered and unreachable under compose window
 * the session timeline rail moves horizontally when changing width of the browser, it should stick close to right border
+* add to instructions that it can re-upload artifact to change it
+* add to instructions it needs to name the artifacts uniquely
+* make the figure title nicer looking
