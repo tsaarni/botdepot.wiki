@@ -6,3 +6,4 @@
 * [ ] add shortcut to swap sessions so user does not need to open the session drawer to switch
 * [ ] allow user to write bullet lists and numbered lists in composer window
 * [ ] figure out better explicit way to store default model and mode , e.g. save button or something. it cannot be in settings because it is per client and when configuring clients in setting, we don't have active agent and therefore no knowledge of models and modes.  it would be also nice to be able to quit the agent from the compose window without going to session drawer or start page
+* [ ] file links should be possible to open to a new  tab.
