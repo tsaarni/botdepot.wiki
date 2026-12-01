@@ -1,3 +1,5 @@
 * [ ] diagrams should have minimum width (yapparatus as well)
 * [ ] diagrams should have maximum width and compiler should warn (yapparatus as well)
 * [ ] the prompt should encourage the model to use diagrams when user uses words like "illustrate"
+* [ ] selection should be possible to attach as context / quote . popup that would come when selecting should not obstruct text, so thing if it should be drawn below selected line where it is less on the way
+* [ ] could there be anchors and links within session. could agent be made to write links to some previous anchor?
