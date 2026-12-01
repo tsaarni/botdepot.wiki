@@ -11,3 +11,4 @@
 * [ ] clicking the folder icon in directory input box in start page should bring up the most recent directory list
 * [ ] there isn't running timer anymone on steps, at least with kiro
 * [ ] delete session on front page as well
+* [ ] the icon to scroll at the bottom of the page is not visible when composer window is maximized
