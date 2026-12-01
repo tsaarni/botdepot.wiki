@@ -1,7 +1,7 @@
 * [ ] diagrams should have minimum width (yapparatus as well)
 * [ ] diagrams should have maximum width and compiler should warn (yapparatus as well)
 * [ ] the prompt should encourage the model to use diagrams when user uses words like "illustrate"
-* [ ] selection should be possible to attach as context / quote . popup that would come when selecting should not obstruct text, so thing if it should be drawn below selected line where it is less on the way
+* [ ] selection should be possible to attach as context / quote.  Think how it could be attached to compose window, so it will be clear "address", consider also diagrams. A popup that would come when selecting should not obstruct text, so thing if it should be drawn below selected line where it is less on the way
 * [ ] could agent be made to write visually richer responses e.g. kiro does not add file links. Could there be anchors and links within session. to write links to some previous anchor?
 * [ ] add shortcut to swap sessions so user does not need to open the session drawer to switch
 * [ ] allow user to write bullet lists and numbered lists in composer window
