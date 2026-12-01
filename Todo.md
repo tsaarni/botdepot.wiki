@@ -2,7 +2,7 @@
 * [ ] diagrams should have maximum width and compiler should warn (yapparatus as well)
 * [ ] the prompt should encourage the model to use diagrams when user uses words like "illustrate"
 * [ ] selection should be possible to attach as context / quote . popup that would come when selecting should not obstruct text, so thing if it should be drawn below selected line where it is less on the way
-* [ ] could there be anchors and links within session. could agent be made to write links to some previous anchor?
+* [ ] could agent be made to write visually richer responses e.g. kiro does not add file links. Could there be anchors and links within session. to write links to some previous anchor?
 * [ ] add shortcut to swap sessions so user does not need to open the session drawer to switch
 * [ ] allow user to write bullet lists and numbered lists in composer window
 * [ ] figure out better explicit way to store default model and mode , e.g. save button or something. it cannot be in settings because it is per client and when configuring clients in setting, we dont have active agent and therefore no knowledge of models and modes
