@@ -12,3 +12,4 @@
 * [ ] there isn't running timer anymone on steps, at least with kiro
 * [ ] delete session on front page as well
 * [ ] the icon to scroll at the bottom of the page is not visible when composer window is maximized
+* [ ] is it possible to add context, like filename, in title of toolcalls or are they directly coming from agent as such: read file, replace in file, run command, write file?
