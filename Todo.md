@@ -13,4 +13,4 @@
 * [ ] delete session on front page as well
 * [ ] the icon to scroll at the bottom of the page is not visible when composer window is maximized
 * [ ] is it possible to add context, like filename, in title of toolcalls or are they directly coming from agent as such: read file, replace in file, run command, write file?
-* [ ] have the capability to export diagrams as svg/png (for animated WebM?)
+* [ ] have the capability to export diagrams as svg/png (for animated WebP?)
