@@ -15,4 +15,5 @@
 * [ ] is it possible to add context, like filename, in title of toolcalls or are they directly coming from agent as such: read file, replace in file, run command, write file?
 * [ ] have the capability to export session as pure markdown, diagrams as svg/png (for animated WebP?)
 * [ ] group chat with two or more agents. maybe it could be implemented as synthetic (meta) agent with `/invite <agent>` and some custom MCP and/or ws endpoints for this agent alone to handle the converstaion. It should have some turn based interface, based on e.g. permission or some new dialog, or in exceptional case the agents could be fed directly each others messages.  there should be some intro prompt for participating parties, and some tagging of who is saying what. 
-* [ ] the question prompt layout is bit off. the question does not stand out perfectly and it is too close to the answer buttons
+* [ ] Input requested : the question prompt layout is bit off. the question does not stand out perfectly and it is too close to the answer buttons.  
+* [ ] Input requested:  the alert pill in top bar says permission requested , even though input requested is not permission prompt.  maybe the alert pill should say something generic about attention required instead
