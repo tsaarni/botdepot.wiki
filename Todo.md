@@ -19,7 +19,7 @@
 * [ ] Input requested:  the alert pill in top bar says "N needs permission", even though input requested is not permission prompt.  maybe the alert pill should say something generic about attention required instead
 * [ ] Trigger composer file completion directly on ./, ../, and ~/ (leaving bare / ignored) so paths can be completed in place without typing @.
 * [ ] Fix overlapping keyboard shortcuts: ctrl+b session drawer vs word backwards
-* [ ] Make the max number of team chat exchanges configuration parameter
+* [ ] Make the max number of team chat exchanges configuration parameter. Or it could be also based on wallclock time, or session window fill percentage.
 
 
 
