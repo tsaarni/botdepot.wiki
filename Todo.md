@@ -23,10 +23,6 @@
 
 
 
-I read through [DESIGN.md](docs/DESIGN.md) and checked every reference to it across the repo. Most of it is already reflected in the code, `AGENTS.md`, and `src/server/guides/`, so removing it makes sense.
-
-Here is what is worth extracting before deleting it.
-
 ---
 
 Future directions from old DESIGN.md (now removed)
