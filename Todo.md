@@ -18,7 +18,7 @@
 * [ ] Input requested : the question prompt layout is bit off. Having both "Input requested" and "The agent has a question" seems verbose.  The actual question does is in very narrow place, and too close to the answer buttons, so it does not stand out as the important thing in the requester. 
 * [ ] Input requested:  the alert pill in top bar says permission requested , even though input requested is not permission prompt.  maybe the alert pill should say something generic about attention required instead
 * [ ] Trigger composer file completion directly on ./, ../, and ~/ (leaving bare / ignored) so paths can be completed in place without typing @.
-
+* [ ] Fix overlapping keyboard shortcuts: ctrl+b session drawer vs word backwards
 
 
 
