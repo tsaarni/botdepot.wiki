@@ -18,3 +18,33 @@
 * [ ] Input requested : the question prompt layout is bit off. Having both "Input requested" and "The agent has a question" seems verbose.  The actual question does is in very narrow place, and too close to the answer buttons, so it does not stand out as the important thing in the requester. 
 * [ ] Input requested:  the alert pill in top bar says permission requested , even though input requested is not permission prompt.  maybe the alert pill should say something generic about attention required instead
 * [ ] Trigger composer file completion directly on ./, ../, and ~/ (leaving bare / ignored) so paths can be completed in place without typing @.
+
+
+
+
+
+I read through [DESIGN.md](docs/DESIGN.md) and checked every reference to it across the repo. Most of it is already reflected in the code, `AGENTS.md`, and `src/server/guides/`, so removing it makes sense.
+
+Here is what is worth extracting before deleting it.
+
+---
+
+Future directions from old DESIGN.md (now removed)
+
+- **Workspace Changes ("Files Changed" drawer)** ([DESIGN.md](docs/DESIGN.md#L379-L382), [DESIGN.md](docs/DESIGN.md#L536))
+  - Ground-truth file tracking against `session.cwd` (catches changes made by shell commands outside `write_file`/`edit_file`).
+  - *Git repos*: shadow index baseline (`GIT_INDEX_FILE` + `git add -A` + `git write-tree` at session/turn start without touching the real index/working tree), diffed on `onTurnState("idle")` via `/ws/host` (`git.*` RPC).
+  - *Non-git fallback*: aggregate ACP `tool_call` `locations`/`content` diffs (optionally with an `mtime`/size scan).
+- **Configurable permission auto-approval policy engine** ([DESIGN.md](docs/DESIGN.md#L199), [DESIGN.md](docs/DESIGN.md#L554))
+  - Rule engine (e.g., CEL expressions over `toolCall.kind`, `title`, `rawInput`, and `cwd`).
+- **ACP v2 adapter (`AcpV2Adapter`)** ([DESIGN.md](docs/DESIGN.md#L169), [DESIGN.md](docs/DESIGN.md#L176))
+  - Async `session/prompt` acceptance + `StateUpdate` turn-completion notifications once CLI agents adopt ACP v2.
+- **In-band MCP-over-ACP (`type: "acp"`)** ([DESIGN.md](docs/DESIGN.md#L311))
+  - Invoke the existing server-side MCP handler in memory for agents that support it (Claude Code already does).
+- **Kiro MCP elicitation extension (`_kiro/mcp/elicitation`)** ([DESIGN.md](docs/DESIGN.md#L539))
+  - Extension hook on top of standard ACP elicitation.
+- **Additional artifact kinds & `<Step>` validation** ([DESIGN.md](docs/DESIGN.md#L296), [DESIGN.md](docs/DESIGN.md#L556))
+  - Additional source artifact kinds (e.g., `<Chart>`, tables) and optional `<Step>` focus validation on diagram submit / MDX compile.
+- **Named StyleX themes (`ui.theme`)** ([DESIGN.md](docs/DESIGN.md#L373))
+  - `ui.theme` reserved for named themes, each with light/dark variants selected by `ui.colorScheme`.
+- **Unverified edge case**: confirm whether `agy` preserves `_meta.antigravity.systemPrompt.append` across `session/load` and `session/resume` ([DESIGN.md](docs/DESIGN.md#L262)).
