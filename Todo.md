@@ -19,7 +19,7 @@
 * [ ] Input requested:  the alert pill in top bar says "N needs permission", even though input requested is not permission prompt.  maybe the alert pill should say something generic about attention required instead
 * [ ] Trigger composer file completion directly on ./, ../, and ~/ (leaving bare / ignored) so paths can be completed in place without typing @.
 * [ ] Fix overlapping keyboard shortcuts: ctrl+b session drawer vs word backwards
-* [ ] Make the max number of team chat exchanges configuration parameter. Could be multiple criteria: max number of turns, total wallclock time, min time between requests (to catch busy loop), max session window fill percentage. search for best practice
+* [ ] Make the max number of team chat exchanges configuration parameter. Could be multiple criteria: max number of turns, total wallclock time, min time between requests (to catch busy loop), max session window fill percentage. Currently there is 8-hop consecutive agent-to-agent message limit. Search for best practice.  
 
 
 
