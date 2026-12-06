@@ -31,8 +31,9 @@ Future directions from old DESIGN.md (now removed)
   - Ground-truth file tracking against `session.cwd` (catches changes made by shell commands outside `write_file`/`edit_file`).
   - *Git repos*: shadow index baseline (`GIT_INDEX_FILE` + `git add -A` + `git write-tree` at session/turn start without touching the real index/working tree), diffed on `onTurnState("idle")` via `/ws/host` (`git.*` RPC).
   - *Non-git fallback*: aggregate ACP `tool_call` `locations`/`content` diffs (optionally with an `mtime`/size scan).
-- **Configurable permission auto-approval policy engine** ([DESIGN.md](docs/DESIGN.md#L199), [DESIGN.md](docs/DESIGN.md#L554))
+- **Pluggable permission auto-approval policy engine** ([DESIGN.md](docs/DESIGN.md#L199), [DESIGN.md](docs/DESIGN.md#L554))
   - Rule engine (e.g., CEL expressions over `toolCall.kind`, `title`, `rawInput`, and `cwd`).
+  - Classifier model based tool approval
 - **ACP v2 adapter (`AcpV2Adapter`)** ([DESIGN.md](docs/DESIGN.md#L169), [DESIGN.md](docs/DESIGN.md#L176))
   - Async `session/prompt` acceptance + `StateUpdate` turn-completion notifications once CLI agents adopt ACP v2.
 - **In-band MCP-over-ACP (`type: "acp"`)** ([DESIGN.md](docs/DESIGN.md#L311))
