@@ -20,7 +20,7 @@
 * [ ] Trigger composer file completion directly on ./, ../, and ~/ (leaving bare / ignored) so paths can be completed in place without typing @.
 * [ ] Fix overlapping keyboard shortcuts: ctrl+b session drawer vs word backwards
 * [ ] Make the max number of team chat exchanges configuration parameter. Could be multiple criteria: max number of turns, total wallclock time, min time between requests (to catch busy loop), max session window fill percentage. Currently there is 8-hop consecutive agent-to-agent message limit. Search for best practice.  
-
+* [ ] add copilot support
 
 
 ---
