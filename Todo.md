@@ -25,7 +25,7 @@
 * [ ] in team chat, the messages sent by agent (on behalf of user) are displayed as ASCII. Format them same way as responses.
 * [ ] agent does not receive anything if sending @<session> message, and receiving response
 * [ ] when running /command it should be highlighted in timeline so it is easily recognizable as command. see style used for @<session> mention
-
+* [ ] scroller missing from start page directory browser
 
 ---
 
