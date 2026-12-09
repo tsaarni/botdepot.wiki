@@ -29,7 +29,7 @@
 * [ ] add ability to attach parts of diagram as context in chat prompt
 * [ ] home in composer goes to start of line, end to end of line.  when there is long text it would be great to have possibility to go to start/end.  maybe first home goes to beginning of line, second to beginning of text and same to end?
 * [ ] keyboard shortcut for scrolling timeline up/down start/end when composer is active
-
+* [ ] consider a way to fold the session list in drawer , consider removing agent type, since in most cases (when there is just one agent type, it does not add value.  Session will though have second line anyways, when agent is in team.  But when it is not, there is just agent type and it adds pracitically no value when user uses just one agent tpe
 ---
 
 Future directions from old DESIGN.md (now removed)
