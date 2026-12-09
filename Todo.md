@@ -27,6 +27,8 @@
 * [ ] when running /command it should be highlighted in timeline so it is easily recognizable as command. see style used for @<session> mention
 * [ ] scroll bar missing from start page directory browser
 * [ ] add ability to attach parts of diagram as context in chat prompt
+* [ ] home in composer goes to start of line, end to end of line.  when there is long text it would be great to have possibility to go to start/end.  maybe first home goes to beginning of line, second to beginning of text and same to end?
+* [ ] keyboard shortcut for scrolling timeline up/down start/end when composer is active
 
 ---
 
