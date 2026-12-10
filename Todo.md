@@ -35,7 +35,7 @@
 * [ ] (if not working yet) make it possible that agent can write artifacts in mdx format and they are rendered in file view side panel
 * [ ] consider adding a button to session view to start new session, at least in folder view it would be nice to have a quick way to launch a new agent on that folder
 * [ ] add copy button to copy agent cwd to clipboard
-
+* [ ] when opening side panel for file view, the top bar shrinks, and all elements are drawn on top of each other. This does not happen when window width is shrunk, in that case scaling works ok.
 
 ---
 
