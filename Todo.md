@@ -31,7 +31,7 @@
 * [ ] keyboard shortcut for scrolling timeline up/down start/end when composer is active
 * [ ] consider a way to fold the session list in drawer , consider removing agent type, since in most cases (when there is just one agent type, it does not add value.  Session will though have second line anyways, when agent is in team.  But when it is not, there is just agent type and it adds practically no value when user uses just one agent type
 * [ ] when agent supports, support edit (pen) for re-sending old rephrased responses. Implementation would be same as rewind + submit
-
+* [ ] each diagram should have id rendered in the chat timeline, and user should be able to point and quote it, so that agent knows which diagram user is referring to with their comment
 ---
 
 Future directions from old DESIGN.md (now removed)
