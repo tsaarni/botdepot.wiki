@@ -33,6 +33,10 @@
 * [ ] when agent supports, support edit (pen) for re-sending old rephrased responses. Implementation would be same as rewind + submit
 * [ ] each diagram should have id rendered in the chat timeline, and user should be able to point and quote it, so that agent knows which diagram user is referring to with their comment
 * [ ] (if not working yet) make it possible that agent can write artifacts in mdx format and they are rendered in file view side panel
+* [ ] consider adding a button to session view to start new session, at least in folder view it would be nice to have a quick way to launch a new agent on that folder
+* [ ] add copy button to copy agent cwd to clipboard
+
+
 ---
 
 Future directions from old DESIGN.md (now removed)
