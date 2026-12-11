@@ -37,6 +37,7 @@
 * [ ] add copy button to copy agent cwd to clipboard
 * [ ] when opening side panel for file view, the top bar shrinks, and all elements are drawn on top of each other. This does not happen when window width is shrunk, in that case scaling works ok.
 * [ ] selecting last sentence in response does not pop up "quote"  
+* [ ] the response promotion heuristics is not working perfectly.  for example claude can call "compact" tool at the end after the answer, as well as some other slips, including the subagent chunks (which are now completely ignored from agents who send them)
 ---
 
 Future directions from old DESIGN.md (now removed)
