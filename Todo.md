@@ -38,6 +38,9 @@
 * [ ] when opening side panel for file view, the top bar shrinks, and all elements are drawn on top of each other. This does not happen when window width is shrunk, in that case scaling works ok.
 * [ ] selecting last sentence in response does not pop up "quote"  
 * [ ] the response promotion heuristics is not working perfectly.  for example claude can call "compact" tool at the end after the answer, as well as some other slips, including the subagent chunks (which are now completely ignored from agents who send them)
+* [ ] remove the full prompt configurability. keep the prompt in config but add that after botdebot instructions.,d
+* [ ] add to instructions to urge to format references always as markdown links, e.g. #1234 github PR or other ticketing system link, files, etc...
+
 ---
 
 Future directions from old DESIGN.md (now removed)
@@ -60,3 +63,47 @@ Future directions from old DESIGN.md (now removed)
 - **Named StyleX themes (`ui.theme`)** 
   - `ui.theme` reserved for named themes, each with light/dark variants selected by `ui.colorScheme`.
 - **Unverified edge case**: confirm whether `agy` preserves `_meta.antigravity.systemPrompt.append` across `session/load` and `session/resume` 
+
+---
+# Handoff: agent message identity and reply rendering in BotDepot
+
+Workspace: `/home/tsaarni/hobby/botdepot`. Nothing has been changed or committed yet. This is an analysis handoff with a concrete task list.
+
+## Origin
+
+Session `6ea94c31` (`~/.local/state/botdepot/sessions/6ea94c31/session.jsonl`, Kiro v3). In its last turn (log lines 394-401), one ACP prompt turn holds:
+
+- `agent_message` (line 397): a 4.2k-char substantive answer ending "Let me record this verdict...".
+- Two `tool_call`s (lines 398-399): a memory edit, then a bash log command.
+- `agent_message` (line 400): a 1.1k-char "To close the loop:" recap.
+- `turn_end`.
+
+From the timing (inferred), Kiro made three model calls within one turn. BotDepot promoted the recap to `finalMessage` and showed the real answer as compact narration on the steps rail, hidden entirely in `folded` steps mode.
+
+## Findings
+
+- The rendering follows its rule: `finalMessage` is the last `agent_message` with no tool call after it (`src/web/turns.ts` around L543-551). Narration renders in `src/web/chat/turn-steps.tsx` (`Segment`, `styles.narration`), and `TurnSteps` folds it in `folded` mode.
+- No ACP version marks a message as the answer or as commentary. I checked the bundled SDK 2.12.0 schemas (`node_modules/@agentclientprotocol/sdk/schema/{v1,v2}/schema*.json`) and the RFDs https://agentclientprotocol.com/rfds/v2/prompt, https://agentclientprotocol.com/rfds/v2/overview and https://agentclientprotocol.com/rfds/message-id.
+- v2 adds:
+  - `messageId` required on chunks, with chunks from different messages allowed to interleave.
+  - `agent_message` and `agent_thought` upserts that replace content by `messageId`.
+  - `state_update` (`running`, `requires_action`, `idle` + `stopReason`, plus an error on failure), which replaces the end of the prompt request.
+  - `session/prompt` returns the inserted user message's `messageId`.
+  - Agent-initiated foreground work, with no prompt needed.
+- Prior art: OpenAI Responses `phase: commentary|final_answer` (gpt-5.3-codex+; opencode issue #15528, pi issue #1819). It would not fix this case, because the long answer came before tool calls and would be tagged `commentary`. Claude has no equivalent (not checked in depth).
+- Today `normalizeSessionUpdate` (`src/server/agent-adapter.ts` ~L995) drops the chunk `messageId`. `Session.appendStreamText` (`src/server/session.ts` ~L2121-2180) splits messages only when a thought, tool call or notice comes between them (`TURN_CONTENT`, agent-adapter.ts ~L90). Two consecutive model-call messages with nothing between them merge into one.
+- `replaySessionLog` (`src/server/store.ts` ~L302) copies only known fields, skips unknown record types, and applies last-wins for records with the same `id`. Adding optional fields and rewriting `agent_message` by `id` therefore stays compatible with old logs in both directions.
+
+## Tasks
+
+Do now, on ACP v1:
+
+1. Rendering: show every user-facing `agent_message` step at reply size in all steps modes, and fold only thoughts and tool runs. Files: `src/web/turns.ts` (`finalMessage`, `steps`) and `src/web/chat/turn-steps.tsx`. The user has not yet picked between this option and the alternatives (size-based styling, or merging a short recap with the long message before it). Confirm with them before implementing.
+2. Keep the agent `messageId`:
+   - Add `messageId?: string` to `agent_message_delta` and `agent_thought_delta` (agent-adapter.ts).
+   - Make `appendStreamText` start a new item when the id changes (session.ts).
+   - Add optional `messageId` to the `agent_message` and `agent_thought` records in `SessionLogRecord` (store.ts) and to `TimelineItem` (`src/protocol/ws-ui.ts` ~L428-438), and copy it in `replaySessionLog`.
+3. Probe which agents send live `messageId` (`pnpm acp-probe`, see `docs/acp-probing.md`) and update `docs/acp-capabilities-*.md`. Known so far: Copilot yes, Pi yes (unstable), Kiro on replay (live unknown), agy not on replay.
+
+
+---
