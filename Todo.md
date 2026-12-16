@@ -40,6 +40,7 @@
 * [ ] the response promotion heuristics is not working perfectly.  for example claude can call "compact" tool at the end after the answer, as well as some other slips, including the subagent chunks (which are now completely ignored from agents who send them)
 * [ ] remove the full prompt configurability. keep the prompt in config but add that after botdebot instructions.,d
 * [ ] add to instructions to urge to format references always as markdown links, e.g. #1234 github PR or other ticketing system link, files, etc...
+* [ ] wrapping and horizontal scrolling for fileview 
 
 ---
 
