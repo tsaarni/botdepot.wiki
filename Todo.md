@@ -40,7 +40,9 @@
 * [ ] the response promotion heuristics is not working perfectly.  for example claude can call "compact" tool at the end after the answer, as well as some other slips, including the subagent chunks (which are now completely ignored from agents who send them)
 * [ ] remove the full prompt configurability. keep the prompt in config but add that after botdebot instructions.,d
 * [ ] add to instructions to urge to format references always as markdown links, e.g. #1234 github PR or other ticketing system link, files, etc...
-* [ ] wrapping and horizontal scrolling for fileview 
+* [ ] long line wrapping and horizontal scrolling for fileview 
+* [ ] did i change the tool call prompts so that it now gives an impression that upload on external service is happening?
+
 
 ---
 
@@ -108,3 +110,75 @@ Do now, on ACP v1:
 
 
 ---
+
+# Handoff: agent-specific slash commands in BotDepot (Kiro `/usage` first)
+
+Repo: `/home/tsaarni/hobby/botdepot` at `8c96a10`, clean tree. No code written yet; this session was research and design only. Follow `AGENTS.md` (done = `pnpm verify`, `pnpm test`, `pnpm build`; docs to keep in sync; ACP knowledge only in `src/server/agent-adapter.ts` and `src/server/<agent>-extension.ts`).
+
+## Goal
+
+Let an agent extension provide slash commands that BotDepot runs itself (not sent to the agent), with MDX output in the timeline. First command: `/usage` for Kiro via `_kiro/account/getUsage`. Then `/recap` to validate the contract.
+
+## Agreed design direction (user proposed, not yet confirmed in detail)
+
+Three tiers of slash commands:
+
+| Tier | Examples | Mechanism |
+|---|---|---|
+| 0 agent-native | Kiro skills/prompts/agents, Claude Code `/usage` | ACP `available_commands_update`, sent as prompt text (exists) |
+| 1 BotDepot standard | `/clear`, `/compact` | typed hook per capability + `AgentFeatures` flag + command in `Session` (exists) |
+| 2 extension commands | Kiro `/usage`, `/recap`, `/context` | new generic hook, MDX output |
+
+Rule: if BotDepot must act on the result or show it outside the command, tier 1; display-only, tier 2.
+
+Proposed tier-2 contract, in `src/server/agent-extension.ts` `AgentHooks`:
+
+```ts
+export interface ExtensionCommand {
+  name: string;
+  description: string;
+  hint?: string;
+  /** Read-only commands may run during a turn; others wait for idle. */
+  runsWhileBusy?: boolean;
+  /** MDX for the timeline; throws to show an error notice. */
+  run(acpSessionId: string, args: string): Promise<{ mdx: string }>;
+}
+// AgentHooks: commands?(): ExtensionCommand[];
+```
+
+Plumbing to add:
+- Adapter exposes the extension commands (no per-command feature flag).
+- `Session.listCommands()` / `builtinCommands()` (`src/server/session.ts` ~L494-L520): precedence `/invite`,`/part` > agent's own > BotDepot standard > extension commands; extension command hidden if the agent advertises the same name.
+- Dispatch next to `/clear`/`/compact` (`src/server/session.ts` ~L873-L881); run immediately (no `turnActive`/status change) when `runsWhileBusy`.
+- New `TimelineItem` kind `command_output { command, mdx, blocks }` in `src/protocol/ws-ui.ts` (~L409-L455), compiled like `agent_message.blocks`, logged to `session.jsonl` so reopen/export show it; web renderer for it.
+- Pure helper for escaping remote values into MDX and building tables.
+
+Open points to settle with the user: output stays out of agent context (proposed: yes); argument completion deferred (only `hint`); manual documents tier 1 by name and says tier 2 varies by agent; each `docs/acp-capabilities-<agent>.md` lists its tier-2 commands.
+
+## Facts verified this session (kiro-cli 3.10.3, V3, 2026-12-16)
+
+- Slash commands: `pnpm acp-probe --cwd /tmp --step wait:3000 -- kiro-cli acp --agent-engine v3`. `available_commands_update` sent twice (~1.6 s), 32 commands, all user config, `_meta.kiro.type` `custom-agent` (2), `skill` (22), `prompt` (8, hint `[args]`). No built-ins, no `goal`/workflow entries, although `docs/acp-capabilities-kiro.md` L27 mentions them (not reconciled; doc not updated).
+- `_kiro/account/getUsage {sessionId}` (no model use) returns:
+  `{success, message, data:{planName, billingCycleReset:"YYYY-MM-DD", overagesEnabled, isEnterprise, usageBreakdowns:[{resourceType:"CREDIT", displayName, used, limit, percentage, currentOverages, overageRate, overageCharges, currency, hasLimit}], bonusCredits:[], addOnCredits:[], overageCapable}}`.
+  Not in the advertised `extensionMethods` list, so do not gate registration on that list. Not yet recorded in `docs/acp-capabilities-kiro.md`.
+- Session context % and credits already shown: `src/server/kiro-extension.ts` L308-L316 (`context_usage`, `session_usage`).
+- Existing `/compact` pattern to copy: hook `src/server/kiro-extension.ts` L275-L282, `src/server/agent-extension.ts` `compact?`, `features.canCompact` `src/server/agent-adapter.ts` L505, `Session.compactConversation` `src/server/session.ts` ~L1316.
+- Notices already support Markdown `details` (fallback display option).
+
+## Reference material
+
+- Kiro ext methods and shapes: `docs/acp-capabilities-kiro.md` §1-§2 (L95-L160), steering L450-L470.
+- Claude Code `/usage` (agent-native Markdown): `docs/acp-capabilities-claude-code.md` L24.
+- Probe tool usage: `docs/acp-probing.md`.
+- Standard ACP method list: `node_modules/@agentclientprotocol/sdk/dist/v1/schema/index.js` (stable) vs `v1/unstable/schema/index.js`. All `_`-prefixed methods are extensions, including `_session/steer` (Kiro) and `_session/steering` (Claude Code, Pi; different shape).
+- Likely useful tier-2 Kiro methods with known shapes: `_kiro/session/recap {sessionId} -> {text?}` (`{}` when busy), `_kiro/session/context {sessionId, subcommand:"show"|...}`, `_kiro/session/export`.
+
+## Next steps
+
+1. Confirm design open points with the user.
+2. Implement hook + adapter + session dispatch + `command_output` item + web rendering.
+3. Kiro `/usage` in `src/server/kiro-extension.ts`; unit test for the `data` -> MDX mapping.
+4. Docs: `docs/acp-capabilities-kiro.md` (getUsage shape, slash command observation), matching `manual*.md` + `src/shared/ui-spots.ts` link.
+5. `pnpm verify && pnpm test && pnpm build`; offer commit title.
+6. Then `/recap`.
+--------------
