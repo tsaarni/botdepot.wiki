@@ -42,7 +42,7 @@
 * [ ] add to instructions to urge to format references always as markdown links, e.g. #1234 github PR or other ticketing system link, files, etc...
 * [ ] long line wrapping and horizontal scrolling for fileview 
 * [ ] did i change the tool call prompts so that it now gives an impression that upload on external service is happening?
-
+* [ ] submitting steering resets the current working time, even when the steering prompt has not been delivered
 
 ---
 
